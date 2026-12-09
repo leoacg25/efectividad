@@ -916,6 +916,40 @@ const App = (() => {
       }
     });
 
+    // --- Programador: Renombrar ---
+    document.getElementById('btn-rename-programmer')?.addEventListener('click', async () => {
+      const { name } = Tickets.getCurrentData();
+      if (!name || !appData) return;
+      if (_viewingPlanification || _viewingArchiveIndex !== null) {
+        UI.showToast('No puedes renombrar en una vista de solo lectura', 'error');
+        return;
+      }
+      const newNameRaw = prompt('Nuevo nombre del programador:', name);
+      if (newNameRaw === null) return;
+      const newName = String(newNameRaw).trim();
+      if (!newName) {
+        UI.showToast('El nombre no puede estar vacío', 'error');
+        return;
+      }
+      if (newName === name) return;
+      if (appData.programmers[newName]) {
+        UI.showToast(`Ya existe un programador llamado "${newName}"`, 'error');
+        return;
+      }
+      const ok = renameProgrammer(name, newName);
+      if (!ok) {
+        UI.showToast('No se pudo renombrar el programador', 'error');
+        return;
+      }
+      UI.showToast(`Programador renombrado a "${newName}"`, 'success');
+      goToDashboard();
+      setTimeout(() => {
+        if (appData && appData.programmers[newName]) {
+          navigateToProgrammer(newName);
+        }
+      }, 50);
+    });
+
     // --- Programador: Exportar CSV Individual ---
     document.getElementById('btn-export-csv-prog')?.addEventListener('click', () => {
       const { name, tickets } = Tickets.getCurrentData();
@@ -1345,6 +1379,76 @@ const App = (() => {
     confirmBtn.addEventListener('click', onConfirm);
     nameInput.addEventListener('keydown', onKeydown);
     document.addEventListener('keydown', onKeydown);
+  }
+
+  /**
+   * Renombra un programador en todos los datos almacenados.
+   * @param {string} oldName
+   * @param {string} newName
+   */
+  function renameProgrammer(oldName, newName) {
+    if (!appData || !appData.programmers) return false;
+    if (!appData.programmers[oldName]) return false;
+    if (appData.programmers[newName]) return false;
+    if (oldName === newName) return false;
+
+    const data = Storage.loadData();
+    if (!data || !data.programmers || !data.programmers[oldName]) return false;
+
+    // Renombrar en programmers
+    data.programmers[newName] = data.programmers[oldName];
+    delete data.programmers[oldName];
+
+    // Renombrar en profiles
+    if (!data.profiles) data.profiles = {};
+    if (data.profiles[oldName] !== undefined) {
+      data.profiles[newName] = data.profiles[oldName];
+      delete data.profiles[oldName];
+    } else {
+      data.profiles[newName] = 'desarrollador';
+    }
+
+    // Actualizar planificaciones
+    if (Array.isArray(data.planifications)) {
+      data.planifications.forEach(plan => {
+        if (plan && plan.data && plan.data.programmers && plan.data.programmers[oldName]) {
+          plan.data.programmers[newName] = plan.data.programmers[oldName];
+          delete plan.data.programmers[oldName];
+        }
+        if (plan && plan.data && plan.data.profiles && plan.data.profiles[oldName] !== undefined) {
+          plan.data.profiles[newName] = plan.data.profiles[oldName];
+          delete plan.data.profiles[oldName];
+        }
+      });
+    }
+
+    // Actualizar archives
+    if (Array.isArray(data.archives)) {
+      data.archives.forEach(arch => {
+        if (arch && arch.programmers && arch.programmers[oldName]) {
+          arch.programmers[newName] = arch.programmers[oldName];
+          delete arch.programmers[oldName];
+        }
+        if (arch && arch.profiles && arch.profiles[oldName] !== undefined) {
+          arch.profiles[newName] = arch.profiles[oldName];
+          delete arch.profiles[oldName];
+        }
+      });
+    }
+
+    // Actualizar Pos Web cases que referencien al programador
+    if (data.posweb && Array.isArray(data.posweb.cases)) {
+      data.posweb.cases.forEach(c => {
+        if (c && c.programmer === oldName) c.programmer = newName;
+      });
+    }
+
+    Storage.saveData(data);
+    appData = data;
+
+    if (sharedViewName === oldName) sharedViewName = newName;
+
+    return true;
   }
 
   // ----------------------------------------------------------------

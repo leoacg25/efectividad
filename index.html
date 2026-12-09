@@ -473,8 +473,16 @@
         <div class="programmer-header">
           <div class="programmer-header__info">
             <div class="programmer-avatar" id="prog-avatar"></div>
-            <div>
-              <h1 id="prog-name"></h1>
+            <div class="programmer-header__text">
+              <div class="programmer-header__title-row">
+                <h1 id="prog-name"></h1>
+                <button class="btn btn--ghost btn--icon btn--sm" id="btn-rename-programmer" title="Renombrar programador" aria-label="Renombrar programador">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16">
+                    <path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/>
+                    <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
+                  </svg>
+                </button>
+              </div>
               <p id="prog-subtitle"></p>
             </div>
           </div>

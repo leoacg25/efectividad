@@ -994,6 +994,10 @@ const Tickets = (() => {
         });
       }
     }
+    const btnRename = document.getElementById('btn-rename-programmer');
+    if (btnRename) {
+      btnRename.style.display = readOnly ? 'none' : '';
+    }
 
     const filtersBar = document.querySelector('.filters-bar');
     if (filtersBar) filtersBar.style.display = readOnly ? 'none' : '';

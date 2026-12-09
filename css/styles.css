@@ -1169,6 +1169,17 @@ img { display: block; max-width: 100%; }
   gap: var(--space-lg);
 }
 
+.programmer-header__text {
+  min-width: 0;
+}
+
+.programmer-header__title-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
 .programmer-avatar {
   width: 64px;
   height: 64px;
