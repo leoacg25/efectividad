@@ -43,6 +43,27 @@ const Tickets = (() => {
   }
 
   /**
+   * Genera el enlace al sistema de soporte (osTicket) o null si no aplica.
+   * @param {string} ticketNumber
+   * @returns {{ href: string, disabledReason?: string }|null}
+   */
+  function buildTicketSupportLink(ticketNumber) {
+    const raw = String(ticketNumber || '').trim();
+    if (!raw) return null;
+    if (/^despacho\b/i.test(raw)) {
+      return { href: '', disabledReason: 'Despacho' };
+    }
+    if (['-', '—', '–', '--', 'n/a', 'na', 'sin ticket', 'sin numero', '?'].includes(raw.toLowerCase())) {
+      return null;
+    }
+    if (/^\d+$/.test(raw)) {
+      const num = raw.replace(/^0+(?=\d)/, '') || raw;
+      return { href: `https://soporte.premium-soft.com/scp/tickets.php?id=${encodeURIComponent(num)}` };
+    }
+    return null;
+  }
+
+  /**
    * Genera las iniciales para el avatar.
    * @param {string} name
    * @returns {string}
@@ -236,7 +257,7 @@ const Tickets = (() => {
     const filtered = getFilteredTickets();
 
     if (filtered.length === 0) {
-      tbody.innerHTML = `<tr><td colspan="7">
+      tbody.innerHTML = `<tr><td colspan="8">
         <div class="empty-state">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
             <circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>
@@ -300,8 +321,18 @@ const Tickets = (() => {
             <path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/>
           </svg>
         </button>`;
+      const supportLink = buildTicketSupportLink(ticket.ticket);
+      let linkCell = '';
+      if (!supportLink) {
+        linkCell = `<td class="td-link"><span class="ticket-link ticket-link--disabled" title="Sin número de ticket válido">—</span></td>`;
+      } else if (supportLink.disabledReason) {
+        linkCell = `<td class="td-link"><span class="ticket-link ticket-link--disabled" title="${escHtml(supportLink.disabledReason)} (no enlazable)">Despacho</span></td>`;
+      } else {
+        linkCell = `<td class="td-link"><a class="ticket-link" href="${escHtml(supportLink.href)}" target="_blank" rel="noopener noreferrer" title="Abrir en soporte (nuevo tab)">Abrir</a></td>`;
+      }
       return `
         <tr id="row-${ticket.id}" class="ticket-row" data-id="${ticket.id}">
+          ${linkCell}
           <td class="td-ticket" data-field="ticket" data-id="${ticket.id}">
             <span class="editable-field" ${editTitle} tabindex="0">
               ${escHtml(ticket.ticket || '—')}

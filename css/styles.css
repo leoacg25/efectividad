@@ -1346,6 +1346,24 @@ img { display: block; max-width: 100%; }
 
 .editable-field:hover { background: var(--bg-input); }
 
+.ticket-link {
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.ticket-link:hover {
+  text-decoration: underline;
+}
+
+.ticket-link--disabled {
+  color: var(--text-muted);
+  text-decoration: none;
+  cursor: default;
+  font-weight: 500;
+}
+
 .editable-input {
   background: var(--bg-input);
   border: 1px solid var(--border-focus);

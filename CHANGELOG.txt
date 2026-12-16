@@ -1,7 +1,7 @@
 Registro de cambios del proyecto
 ===========================
 
-
+- 2026-12-16 - Enlace directo al soporte desde cada ticket: nueva columna “Enlace” en la tabla del programador que abre `https://soporte.premium-soft.com/scp/tickets.php?id=...` en una pestaña nueva; para números numéricos se quitan los ceros a la izquierda y si el ticket es “Despacho…” o no tiene número válido aparece deshabilitado.
 - 2026-11-17 - Imágenes en notas/comentarios: se pueden adjuntar capturas a las notas de tickets y casos de Pos Web pegándolas con Ctrl+V, arrastrándolas o seleccionándolas. Cada imagen se convierte a WebP comprimido y redimensionado (máximo 4 por ticket, ~52 KB por imagen) para ahorrar espacio; se muestran miniaturas con vista previa y botón para quitar. Se agrega un clip con la cantidad de imágenes en la tabla de notas. Las imágenes no se incluyen en planificaciones ni archivos históricos para no superar el límite de 1 MB por documento de Firestore
 - 2026-12-10 - Renombrar programador desde la vista individual (botón junto al nombre). Se actualizan datos, perfiles, planificaciones, archivos históricos y casos de Pos Web, con guardado en localStorage y sincronización a Firebase.
 - 2026-11-19 - Quitar duplicados sin nota por programador: nuevo botón en la vista individual que elimina las repeticiones de un mismo ticket (ignorando ceros a la izquierda, ej. 0003125 = 3125) que no tienen comentario ni imágenes en la nota, conservando la repetición que sí tiene nota. Si ninguna repetición tiene nota, no se elimina nada. Los cambios se guardan en localStorage y se sincronizan con Firebase
