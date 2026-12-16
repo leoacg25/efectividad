@@ -326,9 +326,17 @@ const Tickets = (() => {
       if (!supportLink) {
         linkCell = `<td class="td-link"><span class="ticket-link ticket-link--disabled" title="Sin número de ticket válido">—</span></td>`;
       } else if (supportLink.disabledReason) {
-        linkCell = `<td class="td-link"><span class="ticket-link ticket-link--disabled" title="${escHtml(supportLink.disabledReason)} (no enlazable)">Despacho</span></td>`;
+        linkCell = `<td class="td-link"><span class="ticket-link ticket-link--disabled" title="${escHtml(supportLink.disabledReason)} (no enlazable)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16" aria-hidden="true">
+            <path d="M14 3h7v7M10 14L21 3M21 14v7H3V3h7"/>
+          </svg>
+        </span></td>`;
       } else {
-        linkCell = `<td class="td-link"><a class="ticket-link" href="${escHtml(supportLink.href)}" target="_blank" rel="noopener noreferrer" title="Abrir en soporte (nuevo tab)">Abrir</a></td>`;
+        linkCell = `<td class="td-link"><a class="ticket-link" href="${escHtml(supportLink.href)}" target="_blank" rel="noopener noreferrer" title="Abrir en soporte (nuevo tab)" aria-label="Abrir ticket en soporte">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="16" height="16" aria-hidden="true">
+            <path d="M14 3h7v7M10 14L21 3M21 14v7H3V3h7"/>
+          </svg>
+        </a></td>`;
       }
       return `
         <tr id="row-${ticket.id}" class="ticket-row" data-id="${ticket.id}">

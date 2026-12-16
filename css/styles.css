@@ -1348,20 +1348,22 @@ img { display: block; max-width: 100%; }
 
 .ticket-link {
   color: var(--accent);
-  font-size: 12px;
-  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   text-decoration: none;
 }
 
 .ticket-link:hover {
-  text-decoration: underline;
+  color: var(--accent-hover, var(--accent));
+  opacity: 0.85;
 }
 
 .ticket-link--disabled {
   color: var(--text-muted);
   text-decoration: none;
   cursor: default;
-  font-weight: 500;
+  opacity: 0.6;
 }
 
 .editable-input {
